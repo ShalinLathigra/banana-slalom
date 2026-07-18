@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://bkekuyyflfm80"]
+
+[ext_resource type="Texture2D" uid="uid://bhdqfcbpi4v2j" path="res://assets/pink2.png" id="1_44aau"]
+[ext_resource type="Script" uid="uid://d2e7ku4kqe330" path="res://scenes/PlayerCharacter.gd" id="2_pq4te"]
+[ext_resource type="Texture2D" uid="uid://4gorth83tl2e" path="res://assets/snow-4.png" id="3_pq4te"]
+[ext_resource type="Texture2D" uid="uid://bl38m1sy8tsc5" path="res://assets/shadow.png" id="4_nlxbp"]
+
+[sub_resource type="Curve" id="Curve_pq4te"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 8.124461, 0, 0, Vector2(0.6861702, 1.5505619), 0.0, 0.0, 0, 0, Vector2(1, 0), -5.9643126, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_pq4te"]
+offsets = PackedFloat32Array(0, 0.6111111, 1)
+colors = PackedColorArray(0.99607843, 0.9882353, 1, 0.59607846, 1, 0.99607843, 1, 0.8862745, 1, 1, 1, 0.56078434)
+
+[sub_resource type="Animation" id="Animation_syom1"]
+resource_name = "Death"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:is_frame_1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 9.42477796076938]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -16), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pq4te"]
+resource_name = "Idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:is_frame_1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 0.96666664),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_nlxbp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:is_frame_1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nlxbp"]
+_data = {
+&"Death": SubResource("Animation_syom1"),
+&"Idle": SubResource("Animation_pq4te"),
+&"RESET": SubResource("Animation_nlxbp")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_syom1"]
+radius = 6.0
+
+[node name="Node2D" type="Node2D" unique_id=1557450256]
+script = ExtResource("2_pq4te")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1194042496]
+z_index = -1
+amount = 24
+texture = ExtResource("3_pq4te")
+lifetime = 0.5
+emission_shape = 4
+emission_points = PackedVector2Array(-3, 2, 3, 2)
+emission_colors = PackedColorArray()
+direction = Vector2(0, -1)
+spread = 8.0
+gravity = Vector2(100, 12)
+initial_velocity_min = 24.0
+initial_velocity_max = 24.0
+scale_amount_min = 0.3
+scale_amount_curve = SubResource("Curve_pq4te")
+color_ramp = SubResource("Gradient_pq4te")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1941193805]
+root_node = NodePath("../Sprite2D")
+libraries/ = SubResource("AnimationLibrary_nlxbp")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=375625118]
+z_index = -1
+position = Vector2(0, 7)
+texture = ExtResource("4_nlxbp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1212297234]
+texture = ExtResource("1_44aau")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=581187522]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1159191621]
+shape = SubResource("CircleShape2D_syom1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
