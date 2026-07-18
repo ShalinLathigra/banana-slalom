@@ -12,6 +12,8 @@ const MAX_SIDE_VEL: float = 96
 const SIDE_ACC: float = 256
 func _ready() -> void:
 	set_active_player(1)
+	SignalBus.hit_point.connect(add_speed_boost)
+	SignalBus.did_jump.connect(add_speed_boost)
 
 func set_active_player(p: int) -> void:
 	active_player_1 = p == 1
@@ -24,6 +26,10 @@ func get_leader() -> PlayerCharacter2D:
 func get_follower() -> PlayerCharacter2D:
 	return player_2 if active_player_1 else player_1
 
+
+var temp_speed_boost: float = 0.0
+func add_speed_boost() -> void:
+	temp_speed_boost = min(temp_speed_boost + 32, 70)
 
 var elapsed: float
 func _process(delta: float) -> void:
@@ -51,10 +57,13 @@ func _process(delta: float) -> void:
 	# Calculate direction + speed for camera regardless of rest
 	var frame_acc: Vector2 = side_input * SIDE_ACC
 	var frame_vel: Vector2 = leader.velocity + frame_acc * delta
-	if leader.state == PlayerCharacter2D.State.Lead:
+	if leader.state == PlayerCharacter2D.State.Lead and not leader.jumping:
 		frame_vel.x = clamp(frame_vel.x, -MAX_SIDE_VEL, MAX_SIDE_VEL)
-		frame_vel.y = scroll_speed
-		leader.velocity = frame_vel # Ignored when in swap mode224
+		frame_vel.y = scroll_speed + temp_speed_boost
+		leader.velocity = frame_vel # Ignored when in swap mode
+	if try_jump:
+		leader.try_jump()
+	temp_speed_boost = max(0, temp_speed_boost - delta * 8)
 		
 	# Apply follower updates
 	var lead_dir = leader.velocity.normalized()
@@ -67,7 +76,7 @@ func _process(delta: float) -> void:
 	
 	# Apply State changes (Swapping stuff)
 	# always lerp camera position to be 
-	if elapsed > 1.0:
+	if elapsed > 1.5:
 		var cam_target = leader.position + Vector2(frame_vel.x * 0.25, 128)
 		camera.position = lerp(camera.position, cam_target, 0.05)
 

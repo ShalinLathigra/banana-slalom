@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dbufjdn2csvm5"]
+
+[ext_resource type="Texture2D" uid="uid://bx37rqbqqml3y" path="res://assets/ski.png" id="1_fybuk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_liex2"]
+atlas = ExtResource("1_fybuk")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_liex2"]
+
+[node name="SmallJump" type="Node2D" unique_id=2087669460 groups=["Jump"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=454437945]
+texture = SubResource("AtlasTexture_liex2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1803289402 groups=["Jump"]]
+collision_layer = 8
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1206742488]
+shape = SubResource("CircleShape2D_liex2")

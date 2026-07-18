@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d2e7ku4kqe330" path="res://scenes/PlayerCharacter.gd" id="2_pq4te"]
 [ext_resource type="Texture2D" uid="uid://4gorth83tl2e" path="res://assets/snow-4.png" id="3_pq4te"]
 [ext_resource type="Texture2D" uid="uid://bl38m1sy8tsc5" path="res://assets/shadow.png" id="4_nlxbp"]
+[ext_resource type="PackedScene" uid="uid://ct2dnbpckg6xa" path="res://scenes/emote_display.tscn" id="5_syom1"]
 
 [sub_resource type="Curve" id="Curve_pq4te"]
 _limits = [0.0, 2.0, 0.0, 1.0]
@@ -13,6 +14,74 @@ point_count = 3
 [sub_resource type="Gradient" id="Gradient_pq4te"]
 offsets = PackedFloat32Array(0, 0.6111111, 1)
 colors = PackedColorArray(0.99607843, 0.9882353, 1, 0.59607846, 1, 0.99607843, 1, 0.8862745, 1, 1, 1, 0.56078434)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_syom1"]
+radius = 6.0
+
+[sub_resource type="Animation" id="Animation_cow0w"]
+resource_name = "BigJump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:is_frame_1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -24), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"continue_movement"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..:jumping")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_syom1"]
 resource_name = "Death"
@@ -108,16 +177,129 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..:jumping")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:z_index")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_br2lb"]
+resource_name = "SmallJump"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:is_frame_1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.375, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -16), Vector2(0, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"continue_movement"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..:jumping")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.375, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.15, 1.15), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:z_index")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.76666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_nlxbp"]
 _data = {
+&"BigJump": SubResource("Animation_cow0w"),
 &"Death": SubResource("Animation_syom1"),
 &"Idle": SubResource("Animation_pq4te"),
-&"RESET": SubResource("Animation_nlxbp")
+&"RESET": SubResource("Animation_nlxbp"),
+&"SmallJump": SubResource("Animation_br2lb")
 }
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_syom1"]
-radius = 6.0
 
 [node name="Node2D" type="Node2D" unique_id=1557450256]
 script = ExtResource("2_pq4te")
@@ -139,10 +321,6 @@ scale_amount_min = 0.3
 scale_amount_curve = SubResource("Curve_pq4te")
 color_ramp = SubResource("Gradient_pq4te")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1941193805]
-root_node = NodePath("../Sprite2D")
-libraries/ = SubResource("AnimationLibrary_nlxbp")
-
 [node name="Shadow" type="Sprite2D" parent="." unique_id=375625118]
 z_index = -1
 position = Vector2(0, 7)
@@ -152,8 +330,20 @@ texture = ExtResource("4_nlxbp")
 texture = ExtResource("1_44aau")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=581187522]
+collision_layer = 4
+collision_mask = 13
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1159191621]
 shape = SubResource("CircleShape2D_syom1")
 
+[node name="MoveAnim" type="AnimationPlayer" parent="." unique_id=1941193805]
+root_node = NodePath("../Sprite2D")
+libraries/ = SubResource("AnimationLibrary_nlxbp")
+
+[node name="TrickAnim" type="AnimationPlayer" parent="." unique_id=1782206296]
+root_node = NodePath("../CPUParticles2D")
+
+[node name="EmoteDisplay" parent="." unique_id=1763973595 instance=ExtResource("5_syom1")]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

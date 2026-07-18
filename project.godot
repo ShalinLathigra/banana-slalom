@@ -15,6 +15,10 @@ run/main_scene="uid://bdtdx8gxgql2a"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SignalBus="*uid://drcs6xtgid1g2"
+
 [display]
 
 window/size/viewport_width=384
@@ -55,7 +59,13 @@ Swap={
 
 [layer_names]
 
+2d_render/layer_1="Background"
+2d_render/layer_2="Midground"
+2d_render/layer_3="Foreground"
 2d_physics/layer_1="Blockers"
+2d_physics/layer_2="Flags"
+2d_physics/layer_3="Player"
+2d_physics/layer_4="Ramps"
 
 [physics]
 

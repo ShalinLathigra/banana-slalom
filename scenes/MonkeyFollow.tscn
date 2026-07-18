@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://ypjqiw4c2xye"]
+
+[ext_resource type="Script" uid="uid://cp5xywwkyjk4v" path="res://scenes/path_follow_2d.gd" id="1_ur1bv"]
+[ext_resource type="Texture2D" uid="uid://dp8ihs165eemd" path="res://assets/snowman.png" id="2_p0r1f"]
+[ext_resource type="Texture2D" uid="uid://dksdml4rqfbbm" path="res://assets/monke1.png" id="3_lxulg"]
+[ext_resource type="Texture2D" uid="uid://du3ncl1bqsefd" path="res://assets/monke2.png" id="3_p0r1f"]
+[ext_resource type="Texture2D" uid="uid://6usg8ygka7ew" path="res://assets/monke3.png" id="5_lxulg"]
+
+[sub_resource type="Animation" id="Animation_lxulg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Snowman:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-4.9487224, -5.050757)]
+}
+
+[sub_resource type="Animation" id="Animation_ur1bv"]
+resource_name = "Running"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Snowman:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.33333334, 0.56666666, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-4.9487224, -5.050757), Vector2(-1.969, -3.81), Vector2(-4.0099955, 0.9591341), Vector2(-3.040658, 3.9691813), Vector2(-7.9995837, -0.08162832), Vector2(-4.9487224, -5.050757)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p0r1f"]
+_data = {
+&"RESET": SubResource("Animation_lxulg"),
+&"Running": SubResource("Animation_ur1bv")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yrlo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_p0r1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lxulg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p0r1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lxulg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p0r1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lxulg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p0r1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lxulg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p0r1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lxulg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lxulg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_p0r1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lxulg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lxulg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="PathFollow2D" type="PathFollow2D" unique_id=936866111]
+rotation = 1.5605927
+script = ExtResource("1_ur1bv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1551297811]
+libraries/ = SubResource("AnimationLibrary_p0r1f")
+
+[node name="Snowman" type="Sprite2D" parent="." unique_id=1925749309]
+position = Vector2(-4.9487224, -5.050757)
+rotation = -1.5707964
+texture = ExtResource("2_p0r1f")
+
+[node name="Monke" type="AnimatedSprite2D" parent="." unique_id=1184579608]
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_2yrlo")
+frame_progress = 0.22584312

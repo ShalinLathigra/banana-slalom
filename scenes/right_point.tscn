@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://cev718x6acx2c"]
+
+[ext_resource type="Script" uid="uid://crvsiwite5g11" path="res://scenes/flag.gd" id="1_hs766"]
+[ext_resource type="Texture2D" uid="uid://bx37rqbqqml3y" path="res://assets/ski.png" id="2_hs766"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txr40"]
+atlas = ExtResource("2_hs766")
+region = Rect2(145.13559, 0.11411667, 14.213577, 15.991148)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_liex2"]
+radius = 16.03122
+
+[sub_resource type="Curve" id="Curve_ibvj8"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5239999, 2), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ibvj8"]
+curve = SubResource("Curve_ibvj8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hs766"]
+lifetime_randomness = 0.6
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(5, 1, 1)
+angle_min = -191.2
+angle_max = 197.20001
+initial_velocity_min = 44.0
+initial_velocity_max = 78.0
+gravity = Vector3(55, 98, 0)
+scale_min = 2.0
+scale_max = 4.0
+scale_curve = SubResource("CurveTexture_ibvj8")
+hue_variation_min = -0.020000022
+hue_variation_max = -2.2351742e-08
+
+[sub_resource type="Animation" id="Animation_ibvj8"]
+resource_name = "Pass"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.18359044, 0.18359044, 0.18359044, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.36666667, 0.6, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.4415683007545656, 0.3752457891787809, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -10), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.6666667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(-1, 1.25), Vector2(1.2, 0.75), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Area2D/GPUParticles2D:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_a0dwk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Area2D/GPUParticles2D:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a0dwk"]
+_data = {
+&"Pass": SubResource("Animation_ibvj8"),
+&"RESET": SubResource("Animation_a0dwk")
+}
+
+[node name="LeftPoint" type="Node2D" unique_id=1317648209]
+script = ExtResource("1_hs766")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1592565790]
+texture = SubResource("AtlasTexture_txr40")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=584900489]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=290526177]
+position = Vector2(13, 0)
+shape = SubResource("CircleShape2D_liex2")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Area2D" unique_id=494643856]
+position = Vector2(2, 7)
+emitting = false
+amount = 24
+one_shot = true
+explosiveness = 0.91
+process_material = SubResource("ParticleProcessMaterial_hs766")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1552988775]
+libraries/ = SubResource("AnimationLibrary_a0dwk")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
