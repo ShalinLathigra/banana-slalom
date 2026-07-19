@@ -58,15 +58,12 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	# Find frame flags
 	var side_input = Vector2.ZERO
-	var speeding = false
 	var try_jump = false
 	var try_swap = false
 	if Input.is_action_pressed("Left"):
 		side_input += Vector2.LEFT
 	if Input.is_action_pressed("Right"):
 		side_input += Vector2.RIGHT
-	if Input.is_action_pressed("Forward"):
-		speeding = true
 	if Input.is_action_pressed("Hop"):
 		try_jump = true
 	if Input.is_action_just_pressed("Swap"):

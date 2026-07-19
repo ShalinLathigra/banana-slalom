@@ -8,6 +8,19 @@ var playing: bool
 func _ready() -> void:
 	$Monke.play("default")
 	$AnimationPlayer.play("Running")
+	loop = false
+	SignalBus.game_over.connect(monkey_win)
+	SignalBus.game_win.connect(monkey_lose)
+
+func monkey_win() -> void:
+	playing = false
+	$Monke.play("default")
+	$AnimationPlayer.play("Win")
+
+func monkey_lose() -> void:
+	playing = false
+	$Monke.play("new_animation")
+	$AnimationPlayer.play("Die")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -19,5 +32,5 @@ func _process(delta: float) -> void:
 	
 	var speed = 160
 	if p_progress > progress_ratio:
-		speed = 240
+		speed = 220
 	progress += speed * delta

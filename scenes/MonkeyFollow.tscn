@@ -6,6 +6,59 @@
 [ext_resource type="Texture2D" uid="uid://du3ncl1bqsefd" path="res://assets/monke2.png" id="3_p0r1f"]
 [ext_resource type="Texture2D" uid="uid://6usg8ygka7ew" path="res://assets/monke3.png" id="5_lxulg"]
 
+[sub_resource type="Animation" id="Animation_p5fu0"]
+resource_name = "Die"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Monke:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 0), Vector2(2, 0), Vector2(2, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Monke:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Snowman:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-1.7453292519943295, -1.3962634015954636]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Snowman:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 1, 1.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-4.949, 10), Vector2(-14.989016, -1.1530018), Vector2(-5.8568387, -14.060492), Vector2(-14.989016, -1.1530018)]
+}
+
 [sub_resource type="Animation" id="Animation_lxulg"]
 length = 0.001
 tracks/0/type = "value"
@@ -19,6 +72,42 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-4.9487224, -5.050757)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Monke:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Monke:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5707964]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Snowman:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5707964]
 }
 
 [sub_resource type="Animation" id="Animation_ur1bv"]
@@ -37,10 +126,65 @@ tracks/0/keys = {
 "values": [Vector2(-4.9487224, -5.050757), Vector2(-1.969, -3.81), Vector2(-4.0099955, 0.9591341), Vector2(-3.040658, 3.9691813), Vector2(-7.9995837, -0.08162832), Vector2(-4.9487224, -5.050757)]
 }
 
+[sub_resource type="Animation" id="Animation_13utk"]
+resource_name = "Win"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Monke:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-1.1836108, 17.988857), Vector2(-16.999113, -0.1734581), Vector2(-3.8365364, -16.039982), Vector2(-16.999113, -0.1734581)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Monke:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-1.7453292519943295, -1.3962634015954636]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Snowman:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Snowman:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p0r1f"]
 _data = {
+&"Die": SubResource("Animation_p5fu0"),
 &"RESET": SubResource("Animation_lxulg"),
-&"Running": SubResource("Animation_ur1bv")
+&"Running": SubResource("Animation_ur1bv"),
+&"Win": SubResource("Animation_13utk")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lxulg"]
@@ -94,6 +238,14 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_lxulg")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
 }]
 
 [node name="PathFollow2D" type="PathFollow2D" unique_id=936866111]
@@ -118,4 +270,3 @@ shape = SubResource("CircleShape2D_lxulg")
 [node name="Monke" type="AnimatedSprite2D" parent="." unique_id=1184579608]
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_2yrlo")
-frame_progress = 0.22584312

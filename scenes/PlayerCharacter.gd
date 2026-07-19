@@ -46,12 +46,19 @@ func _ready() -> void:
 	SignalBus.hit_point.connect(play_happy)
 	SignalBus.hit_wall.connect(play_sad)
 	SignalBus.game_over.connect(end)
+	SignalBus.game_win.connect(end_happy)
 
 func end() -> void:
 	if state != State.Tumble:
 		state = State.Tumble
 		$MoveAnim.play("Death")
 	playing = false
+
+
+func end_happy() -> void:
+	playing = false
+	rotation = 0.0
+	$MoveAnim.play("Win")
 
 func play_happy() -> void:
 	if state == State.Follow:
@@ -80,7 +87,6 @@ func _process(delta: float) -> void:
 	match state:
 		State.Lead:
 			if not playing:
-				print("hit bad")
 				return
 			translate(velocity * delta)
 			sprite.rotation = get_angle_to(position + velocity) - PI/2
