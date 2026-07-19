@@ -1,4 +1,4 @@
-extends PathFollow2D
+class_name Monkey extends PathFollow2D
 
 @export var p1: PlayerCharacter2D
 @export var p2: PlayerCharacter2D
