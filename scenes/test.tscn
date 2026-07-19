@@ -353,6 +353,7 @@ script = ExtResource("25_gm488")
 curve = SubResource("Curve2D_ajshl")
 
 [node name="PathFollow2D" parent="PathA" unique_id=936866111 node_paths=PackedStringArray("p1", "p2") instance=ExtResource("15_xrtyr")]
+z_index = 2
 position = Vector2(-44, -241)
 p1 = NodePath("../../Pink")
 p2 = NodePath("../../Green")

@@ -24,6 +24,7 @@ SignalBus="*uid://drcs6xtgid1g2"
 window/size/viewport_width=384
 window/size/viewport_height=384
 window/stretch/mode="canvas_items"
+mouse_cursor/main_scene="uid://cw067xw0kkqho"
 
 [input]
 
