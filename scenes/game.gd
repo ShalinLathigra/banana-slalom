@@ -6,16 +6,25 @@ func _ready() -> void:
 		$PathA/PathFollow2D.playing = true
 	else:
 		$PathA2/PathFollow2D.playing = true
-	SignalBus.game_win.connect(stop_monitoring)
-	SignalBus.game_over.connect(stop_monitoring)
+	SignalBus.game_win.connect(win)
+	SignalBus.game_over.connect(lose)
+	$AnimationPlayer.play("Enter")
 
-func stop_monitoring() -> void:
+func win() -> void:
 	playing = false
+	$AnimationPlayer.play("Win")
+
+func lose() -> void:
+	playing = false
+	$AnimationPlayer.play("Lose")
 
 func _on_end_area_area_entered(area: Area2D) -> void:
-	if area.get_parent() is PlayerCharacter2D and playing:
-		SignalBus.game_win.emit()
+	SignalBus.game_win.emit()
 
 func _on_end_area_body_entered(body: Node2D) -> void:
 	if body.get_parent() is Monkey and playing:
 		SignalBus.game_over.emit()
+
+func to_menu() -> void:
+	print("going to menu")
+	get_tree().change_scene_to_file("res://scenes/test.tscn")

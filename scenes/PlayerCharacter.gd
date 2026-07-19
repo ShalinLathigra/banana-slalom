@@ -109,6 +109,7 @@ func reset_to_follow() -> void:
 	if playing:
 		state = State.Follow
 		$MoveAnim.play("Idle")
+		jumping = false
 
 func to_tumble() -> void:
 	$MoveAnim.play("Death")
