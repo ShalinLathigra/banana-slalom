@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d2e7ku4kqe330" path="res://scenes/PlayerCharacter.gd" id="2_pq4te"]
 [ext_resource type="Texture2D" uid="uid://4gorth83tl2e" path="res://assets/snow-4.png" id="3_pq4te"]
 [ext_resource type="Texture2D" uid="uid://bl38m1sy8tsc5" path="res://assets/shadow.png" id="4_nlxbp"]
+[ext_resource type="AudioStream" uid="uid://cao6n4n2jipwe" path="res://assets/jump.wav" id="5_cow0w"]
 [ext_resource type="PackedScene" uid="uid://ct2dnbpckg6xa" path="res://scenes/emote_display.tscn" id="5_syom1"]
 
 [sub_resource type="Curve" id="Curve_pq4te"]
@@ -82,6 +83,21 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(1, 1)]
 }
+tracks/5/type = "audio"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../AudioStreamPlayer")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("5_cow0w")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/5/use_blend = true
 
 [sub_resource type="Animation" id="Animation_syom1"]
 resource_name = "Death"
@@ -305,6 +321,21 @@ tracks/5/keys = {
 "update": 1,
 "values": [3, 0]
 }
+tracks/6/type = "audio"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../AudioStreamPlayer")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("5_cow0w")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/6/use_blend = true
 
 [sub_resource type="Animation" id="Animation_i1qml"]
 resource_name = "Win"
@@ -429,6 +460,9 @@ root_node = NodePath("../CPUParticles2D")
 
 [node name="EmoteDisplay" parent="." unique_id=1763973595 instance=ExtResource("5_syom1")]
 position = Vector2(0, -8)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2140832647]
+volume_db = -25.933
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

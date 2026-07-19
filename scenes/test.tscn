@@ -349,6 +349,9 @@ scale = Vector2(1.6015625, 1.6015625)
 texture = ExtResource("23_pn65j")
 script = ExtResource("25_gm488")
 
+[node name="AudioListener2D" type="AudioListener2D" parent="Camera2D" unique_id=1878662322]
+current = true
+
 [node name="PathA" type="Path2D" parent="." unique_id=956614198]
 curve = SubResource("Curve2D_ajshl")
 

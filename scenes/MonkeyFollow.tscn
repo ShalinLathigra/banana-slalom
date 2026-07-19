@@ -270,3 +270,10 @@ shape = SubResource("CircleShape2D_lxulg")
 [node name="Monke" type="AnimatedSprite2D" parent="." unique_id=1184579608]
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_2yrlo")
+frame_progress = 0.8166237
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1378993979]
+volume_db = -46.0
+pitch_scale = 0.77
+max_distance = 200.0
+attenuation = 2.2973955

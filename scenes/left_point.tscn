@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://crvsiwite5g11" path="res://scenes/flag.gd" id="1_ibvj8"]
 [ext_resource type="Texture2D" uid="uid://bp6idb1fuc4n3" path="res://resources/ski_atlas.tres" id="2_a0dwk"]
+[ext_resource type="AudioStream" uid="uid://cao6n4n2jipwe" path="res://assets/jump.wav" id="3_a0dwk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_liex2"]
 radius = 16.03122
@@ -92,6 +93,21 @@ tracks/4/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/5/type = "audio"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_a0dwk")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/5/use_blend = true
 
 [sub_resource type="Animation" id="Animation_a0dwk"]
 length = 0.001
@@ -187,5 +203,7 @@ process_material = SubResource("ParticleProcessMaterial_ibvj8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1552988775]
 libraries/ = SubResource("AnimationLibrary_a0dwk")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=656881681]
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
