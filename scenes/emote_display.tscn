@@ -274,4 +274,6 @@ libraries/ = SubResource("AnimationLibrary_263q2")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=325898003]
 modulate = Color(1, 1, 1, 0)
 sprite_frames = SubResource("SpriteFrames_nlxbp")
-animation = &"Sad"
+animation = &"Angry"
+frame = 15
+frame_progress = 1.0

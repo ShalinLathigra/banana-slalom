@@ -428,6 +428,7 @@ libraries/ = SubResource("AnimationLibrary_nlxbp")
 root_node = NodePath("../CPUParticles2D")
 
 [node name="EmoteDisplay" parent="." unique_id=1763973595 instance=ExtResource("5_syom1")]
+position = Vector2(0, -8)
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

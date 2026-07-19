@@ -26,5 +26,4 @@ func _on_end_area_body_entered(body: Node2D) -> void:
 		SignalBus.game_over.emit()
 
 func to_menu() -> void:
-	print("going to menu")
-	get_tree().change_scene_to_file("res://scenes/test.tscn")
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
